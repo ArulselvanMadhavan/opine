@@ -39,7 +39,7 @@ module State = struct
     let softmaxs = Hashtbl.create ~size:default_hash_size (module String) in
     let matmuls = Hashtbl.create ~size:default_hash_size (module String) in
     let members = Hash_set.create ~size:default_hash_size (module String) in
-    make_t
+    make
       ~methods_count:0
       ~method_idx
       ~statement_count:0
@@ -161,7 +161,7 @@ and statement (s : State.t) stmt =
           let open Option.Let_syntax in
           let%bind name = extract_param_name stmt in
           let%map args, keywords = extract_linear_args stmt in
-          LinearCallInfo.make_t ~idx ~param:name ~args ~keywords ()
+          LinearCallInfo.make ~idx ~param:name ~args ~keywords ()
         else None)
     in
     Hashtbl.update s.linear_params method_name ~f:(fun _ -> linear_params);
